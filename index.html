@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #c9dcff, #e8d5ff, #ffd9ed);
+    font-family: 'Trebuchet MS', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.65);
+    border: 2px solid white;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px #8b8bc455;
+    animation: muncul 1.5s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #667fc5;
+    font-size: 35px;
+    margin-bottom: 15px;
+    animation: denyut 2s infinite;
+}
+
+@keyframes denyut {
+    50% { transform: scale(1.07); }
+}
+
+.cake {
+    font-size: 100px;
+    margin: 15px;
+    animation: goyang 2s infinite;
+}
+
+@keyframes goyang {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+p {
+    color: #6878ae;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #849de2;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #a88bd8;
+    transform: scale(1.1);
+}
+
+#pesan {
+    display: none;
+    margin-top: 20px;
+    animation: muncul 1s ease;
+}
+
+.bintang {
+    position: absolute;
+    color: white;
+    animation: terbang 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes terbang {
+    from {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.heart {
+    position: absolute;
+    animation: melayang 4s ease-in-out infinite;
+}
+
+@keyframes melayang {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Happy Birthday khaila! ♡</h1>
+
+    <div class="cake">🎂</div>
+
+    <p>
+        ✨ ✨ ✨ ✨
+    </p>
+
+    <p>
+         Another year, another chapter
+    </p>
+
+    <button onclick="bukaPesan()">
+        Buka Ucapan 💌
+    </button>
+
+    <div id="pesan">
+        <h2 style="color:#8b83ca;">
+            Special Day For You! 💗
+        </h2>
+        <p>
+            Semoga tahun ini dipenuhi kebahagiaan, kesempatan baru, dan banyak hal indah yang tidak terduga
+            <br>
+             Stay happy and healthy! 🌷
+        </p>
+    </div>
+
+</div>
+
+<script>
+function bukaPesan() {
+    var pesan = document.getElementById("pesan");
+
+    pesan.style.display = "block";
+
+    buatConfetti();
+}
+
+function buatConfetti() {
+    var simbol = ["💗", "✨", "🎉", "🌸", "⭐"];
+
+    for (var i = 0; i < 40; i++) {
+        var bintang = document.createElement("div");
+
+        bintang.className = "bintang";
+        bintang.innerHTML =
+            simbol[Math.floor(Math.random() * simbol.length)];
+
+        bintang.style.left = Math.random() * 100 + "vw";
+        bintang.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        bintang.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(bintang);
+
+        setTimeout(function(el) {
+            el.remove();
+        }, 7000, bintang);
+    }
+}
+
+// Bintang dekorasi otomatis
+for (var i = 0; i < 20; i++) {
+    var h = document.createElement("div");
+
+    h.className = "heart";
+    h.innerHTML = "✦";
+
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.top = Math.random() * 100 + "vh";
+    h.style.color = "white";
+    h.style.fontSize = "20px";
+    h.style.animationDuration =
+        (2 + Math.random() * 3) + "s";
+
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
